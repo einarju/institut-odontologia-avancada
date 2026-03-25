@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Institut d'Odontologia Avançada | Barcelona</title>
+  <meta name="description" content="Institut d'Odontologia Avançada a Barcelona – especialistes en implants dentals, estètica dental i ortodòncia. Carrer València 247, Eixample." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e2a38;
+      background: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       CSS VARIABLES
+    ============================================================ */
+    :root {
+      --navy:    #1b2d45;
+      --slate:   #2e4a6b;
+      --mid:     #4a6fa5;
+      --light:   #d6e4f7;
+      --gold:    #c9a84c;
+      --gold-lt: #e8d08a;
+      --white:   #ffffff;
+      --off:     #f4f7fb;
+      --text:    #1e2a38;
+      --muted:   #5a6a7e;
+      --border:  #dce6f0;
+      --nav-h:   68px;
+      --radius:  10px;
+      --shadow:  0 4px 24px rgba(27,45,69,0.10);
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      background: transparent;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    #navbar.scrolled {
+      background: #1b2d45;
+      box-shadow: 0 2px 16px rgba(27,45,69,0.18);
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .nav-logo .logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo .logo-sub {
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+    }
+    .nav-links {
+      display: none;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--gold-lt);
+      border-color: var(--gold);
+    }
+    .nav-cta {
+      display: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 10px 22px;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+    .hamburger {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav overlay */
+    #nav-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(0,0,0,0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #nav-overlay.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* Mobile nav panel */
+    #nav-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #1b2d45;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      display: flex;
+      flex-direction: column;
+      padding: 0 32px 40px;
+    }
+    #nav-panel.open {
+      transform: translateX(0);
+    }
+    .panel-header {
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 40px;
+    }
+    .panel-close {
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      background: none; border: none;
+      color: #fff;
+      font-size: 1.5rem;
+    }
+    .panel-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .panel-nav a {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.88);
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+    .panel-nav a:hover { color: var(--gold-lt); padding-left: 8px; }
+    .panel-cta {
+      margin-top: 32px;
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 16px 32px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    .panel-cta:hover { background: var(--gold-lt); }
+
+    /* ============================================================
+       DESKTOP NAV (≥ 900px)
+    ============================================================ */
+    @media (min-width: 900px) {
+      .hamburger { display: none; }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+      }
+      .nav-cta { display: inline-block; }
+    }
+
+    /* ============================================================
+       SECTIONS COMMON
+    ============================================================ */
+    section { padding: 80px 24px; }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .gold-bar {
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    /* Scroll-reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      overflow: hidden;
+      background: var(--navy);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 40%, rgba(74,111,165,0.28) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(201,168,76,0.10) 0%, transparent 60%),
+        linear-gradient(135deg, #0f1e30 0%, #1b2d45 50%, #1e3558 100%);
+    }
+    /* Grid lines decoration */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    /* Floating circle accents */
+    .hero-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.15);
+      pointer-events: none;
+    }
+    .hero-circle-1 { width: 420px; height: 420px; top: -80px; right: -80px; }
+    .hero-circle-2 { width: 260px; height: 260px; top: 60px; right: 60px; border-color: rgba(201,168,76,0.09); }
+    .hero-circle-3 { width: 160px; height: 160px; bottom: 80px; left: 40px; border-color: rgba(74,111,165,0.2); }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: var(--nav-h);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 4.4rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .hero-title .accent { color: var(--gold); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 32px;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 15px 32px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--gold-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.88);
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-lt);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-stat .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat .lbl {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.55);
+      margin-top: 4px;
+    }
+    .stat-divider {
+      width: 1px;
+      height: 44px;
+      background: rgba(255,255,255,0.15);
+      align-self: center;
+    }
+
+    /* ============================================================
+       TRUST BAR
+    ============================================================ */
+    #trust {
+      padding: 0;
+      background: var(--off);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      align-items: center;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--slate);
+    }
+    .trust-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-icon svg { width: 18px; height: 18px; }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about {
+      background: #ffffff;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    @media (min-width: 800px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: var(--navy);
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: flex-end;
+      padding: 32px;
+      position: relative;
+    }
+    /* Decorative inner pattern */
+    .about-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 30%, rgba(74,111,165,0.4) 0%, transparent 60%),
+        linear-gradient(160deg, #1b2d45 0%, #0f1e30 100%);
+    }
+    .about-card-content {
+      position: relative;
+      z-index: 2;
+    }
+    .about-card-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+    .about-card-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .about-accent-box {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 120px;
+      height: 120px;
+      background: var(--gold);
+      border-radius: 12px;
+      opacity: 0.12;
+    }
+    .about-text .values {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .value-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .value-icon svg { width: 20px; height: 20px; stroke: var(--slate); }
+    .value-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .value-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Doctor highlight */
+    .doctor-card {
+      margin-top: 32px;
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .doctor-avatar {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--slate), var(--navy));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .doctor-name { font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+    .doctor-role { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    #services {
+      background: var(--off);
+    }
+    .services-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .services-header .section-lead {
+      margin: 0 auto;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 560px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: var(--light);
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .service-icon svg { width: 26px; height: 26px; stroke: var(--slate); }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .service-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .service-tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,0.1);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    /* ============================================================
+       PROCESS
+    ============================================================ */
+    #process {
+      background: var(--navy);
+      color: #fff;
+    }
+    #process .section-title { color: #fff; }
+    .process-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 48px;
+    }
+    @media (min-width: 700px) {
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1000px) {
+      .process-steps { grid-template-columns: repeat(4, 1fr); }
+    }
+    .step {
+      position: relative;
+      padding-left: 24px;
+    }
+    @media (min-width: 1000px) {
+      .step { padding-left: 0; }
+      .step::after {
+        content: '';
+        position: absolute;
+        top: 22px;
+        right: -16px;
+        width: 32px;
+        height: 1px;
+        background: rgba(255,255,255,0.15);
+      }
+      .step:last-child::after { display: none; }
+    }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.25);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .step-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       TECHNOLOGY / WHY US
+    ============================================================ */
+    #why {
+      background: #ffffff;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (min-width: 800px) {
+      .why-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .why-features {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .why-feature {
+      display: flex;
+      gap: 16px;
+    }
+    .why-feature-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 36px;
+    }
+    .why-feature-body {}
+    .why-feature-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .why-feature-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .why-visual {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f1e30 100%);
+      border-radius: 16px;
+      padding: 40px 36px;
+      color: #fff;
+    }
+    .why-visual-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .tech-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tech-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.87rem;
+      color: rgba(255,255,255,0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding-bottom: 14px;
+    }
+    .tech-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .tech-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       CONTACT / LOCATION
+    ============================================================ */
+    #contact {
+      background: var(--off);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    @media (min-width: 800px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .contact-info {}
+    .contact-details {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon svg { width: 20px; height: 20px; stroke: var(--gold); }
+    .contact-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .contact-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .contact-value a { color: var(--slate); transition: color 0.2s; }
+    .contact-value a:hover { color: var(--gold); }
+
+    .hours-table {
+      margin-top: 28px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 18px;
+      font-size: 0.84rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row:nth-child(even) { background: var(--off); }
+    .hours-day { font-weight: 500; color: var(--navy); }
+    .hours-time { color: var(--muted); }
+    .hours-closed { color: #c0392b; font-weight: 500; }
+
+    .map-container {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      height: 420px;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .contact-form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 28px;
+      margin-top: 32px;
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 22px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--off);
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--mid);
+      background: var(--white);
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 480px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 4px;
+    }
+    .form-submit:hover {
+      background: var(--gold-lt);
+      transform: translateY(-1px);
+    }
+    .form-note {
+      font-size: 0.73rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #0d1a27;
+      padding: 56px 24px 32px;
+      color: rgba(255,255,255,0.55);
+    }
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    @media (min-width: 700px) {
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+    }
+    .footer-brand {}
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .footer-logo-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .footer-brand-desc {
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.45);
+    }
+    .footer-col-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .footer-links a {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.88); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 24px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+    }
+    .footer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4caf50;
+    }
+
+    /* ============================================================
+       SCROLL TO TOP
+    ============================================================ */
+    #scroll-top {
+      position: fixed;
+      bottom: 28px;
+      right: 24px;
+      z-index: 90;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.3s, transform 0.3s;
+      box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+    }
+    #scroll-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #scroll-top:hover { background: var(--gold-lt); }
+
+    /* ============================================================
+       TOAST
+    ============================================================ */
+    #toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 12px 28px;
+      border-radius: 100px;
+      border-left: 3px solid var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      white-space: nowrap;
+      z-index: 999;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-main">Institut d'Odontologia Avançada</span>
+        <span class="logo-sub">Barcelona · Eixample</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">L'Institut</a></li>
+        <li><a href="#services">Tractaments</a></li>
+        <li><a href="#why">Tecnologia</a></li>
+        <li><a href="#contact">Contacte</a></li>
+      </ul>
+      <a href="tel:934880357" class="nav-cta">934 880 357</a>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div id="nav-overlay"></div>
+
+  <!-- Mobile nav panel -->
+  <div id="nav-panel">
+    <div class="panel-header">
+      <div class="nav-logo">
+        <span class="logo-main" style="color:#fff;">Institut d'Odontologia Avançada</span>
+        <span class="logo-sub">Barcelona</span>
+      </div>
+      <button class="panel-close" id="panel-close" aria-label="Tancar">&#x2715;</button>
+    </div>
+    <nav class="panel-nav">
+      <a href="#about">L'Institut</a>
+      <a href="#services">Tractaments</a>
+      <a href="#why">Tecnologia</a>
+      <a href="#process">El Procés</a>
+      <a href="#contact">Contacte i Ubicació</a>
+    </nav>
+    <a href="tel:934880357" class="panel-cta">Truca'ns: 934 880 357</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-circle hero-circle-1"></div>
+    <div class="hero-circle hero-circle-2"></div>
+    <div class="hero-circle hero-circle-3"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Odontologia d'Alta Precisió</div>
+      <h1 class="hero-title">
+        La vostra salut<br/>bucal en <span class="accent">mans expertes</span>
+      </h1>
+      <p class="hero-subtitle">
+        Institut especialitzat en implantologia avançada, estètica dental i ortodòncia al cor de l'Eixample de Barcelona.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Demanar Cita
+        </a>
+        <a href="#services" class="btn-outline">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Veure Tractaments
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="num">+20</span>
+          <span class="lbl">Anys d'experiència</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="hero-stat">
+          <span class="num">+5.000</span>
+          <span class="lbl">Pacients atesos</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="hero-stat">
+          <span class="num">100%</span>
+          <span class="lbl">Personalitzat</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TRUST BAR
+  ============================================================ -->
+  <div id="trust">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2e4a6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        Especialistes Certificats Col·legi Odontòlegs
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2e4a6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        Tecnologia Digital d'Última Generació
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2e4a6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        Tracte Proper i Personalitzat
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2e4a6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        Primera Consulta Sense Compromís
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal-left">
+          <div class="about-card">
+            <div class="about-card-content">
+              <span class="about-card-badge">Eixample · Barcelona</span>
+              <div class="about-card-text">
+                Carrer València, 247<br/>Odontologia Avançada
+              </div>
+            </div>
+          </div>
+          <div class="about-accent-box"></div>
+        </div>
+        <div class="about-text reveal-right">
+          <span class="section-label">L'Institut</span>
+          <span class="gold-bar"></span>
+          <h2 class="section-title">Un centre de referència a Barcelona</h2>
+          <p class="section-lead">
+            L'Institut d'Odontologia Avançada és una clínica dental especialitzada situada al cor de l'Eixample de Barcelona. Comptem amb professionals altament qualificats i equipament d'última generació per oferir tractaments odontològics d'excel·lència.
+          </p>
+          <div class="values">
+            <div class="value-item">
+              <div class="value-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div class="value-title">Diagnòstic Precís</div>
+                <div class="value-desc">Fem servir tecnologia de diagnòstic digital per dissenyar cada tractament de forma individualitzada i segura.</div>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+              </div>
+              <div>
+                <div class="value-title">Equip Multidisciplinari</div>
+                <div class="value-desc">El nostre equip d'especialistes cobreix totes les àrees de l'odontologia modern, des de la prevenció fins a la cirurgia avançada.</div>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div>
+                <div class="value-title">Resultats Durables</div>
+                <div class="value-desc">Prioritzem tractaments que garanteixin la salut i estètica bucal a llarg termini, amb seguiments personalitzats.</div>
+              </div>
+            </div>
+          </div>
+          <div class="doctor-card">
+            <div class="doctor-avatar">EF</div>
+            <div>
+              <div class="doctor-name">Dr. Eduard Fortuny Balañá</div>
+              <div class="doctor-role">Especialista en Odontologia, Ortodòncia i Estètica Dental</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES
+  ============================================================ -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header reveal">
+        <span class="section-label">Tractaments</span>
+        <span class="gold-bar" style="margin: 0 auto 24px;"></span>
+        <h2 class="section-title" style="text-align:center;">Odontologia avançada integral</h2>
+        <p class="section-lead">Oferim una àmplia gamma de tractaments odontològics especialitzats, adaptats a les necessitats individuals de cada pacient.</p>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card reveal" style="transition-delay:0.05s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <div class="service-name">Implants Dentals</div>
+          <div class="service-desc">Solució permanent per a dents perdudes. Implants de titani d'alta qualitat amb tecnologia de guia digital per a una col·locació precisa i segura.</div>
+          <span class="service-tag">Especialitat Principal</span>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.10s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.09 3.26L16.18 7l-3.09 1-.91 3-1-3L8.18 7l3-.74L12 3z"/><path d="M19 9l.5 1.5L21 11l-1.5.5-.5 1.5-.5-1.5L17 11l1.5-.5L19 9z"/><circle cx="7" cy="16" r="5"/></svg>
+          </div>
+          <div class="service-name">Estètica Dental</div>
+          <div class="service-desc">Blanquejament dental professional, facetes de porcellana i disseny del somriure digital per transformar la vostra aparença amb resultats naturals.</div>
+          <span class="service-tag">Especialitat Principal</span>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.15s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12M12 12C10 8 6 6 4 8s0 6 4 8l4 6 4-6c4-2 6-6 4-8s-6 0-8 4z"/></svg>
+          </div>
+          <div class="service-name">Ortodòncia</div>
+          <div class="service-desc">Tractaments d'ortodòncia per a nens i adults: bràquets estètics i alineadors invisibles (Invisalign) per corregir la posició dental de forma discreta.</div>
+          <span class="service-tag">Nens i Adults</span>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.20s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+          </div>
+          <div class="service-name">Pròtesi Dental</div>
+          <div class="service-desc">Pròtesis fixes i removibles, corones de ceràmica i ponts dentals dissenyats digitalment per a un resultat estètic i funcional impecable.</div>
+          <span class="service-tag">Alta Precisió</span>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.25s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="service-name">Periodoncia</div>
+          <div class="service-desc">Diagnòstic i tractament de la malaltia periodontal (genives). Neteja professional, raspat i allisat radicular per preservar la salut gingival.</div>
+          <span class="service-tag">Prevenció</span>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.30s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="service-name">Endodòncia</div>
+          <div class="service-desc">Tractament de conductes amb tècniques de rotació mecànica d'última generació per conservar les dents naturals eliminant infeccions profundes.</div>
+          <span class="service-tag">Conservació Dental</span>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.35s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="service-name">Odontopediatria</div>
+          <div class="service-desc">Atenció dental especialitzada per als més petits, en un ambient amable i sense por. Prevenció, fluor i seguiment del desenvolupament dental infantil.</div>
+          <span class="service-tag">Infants</span>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.40s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="service-name">Cirurgia Oral</div>
+          <div class="service-desc">Extraccions complexes, quists, elevació de sinus i regeneració òssia. Procediments realitzats amb sedació conscient per al màxim confort del pacient.</div>
+          <span class="service-tag">Avançat</span>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.45s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="service-name">Revisió i Prevenció</div>
+          <div class="service-desc">Revisions periòdiques, neteza dental professional i radiografies digitals per mantenir una salut bucal òptima i detectar problemes de forma precoç.</div>
+          <span class="service-tag">Manteniment</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROCESS
+  ============================================================ -->
+  <section id="process">
+    <div class="container">
+      <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 0;">
+        <span class="section-label">Com Treballem</span>
+        <span class="gold-bar" style="margin:0 auto 24px;"></span>
+        <h2 class="section-title">El vostre tractament, pas a pas</h2>
+        <p class="section-lead" style="color:rgba(255,255,255,0.6); margin:0 auto;">Un procés clar, transparent i centrat en el vostre benestar des del primer contacte.</p>
+      </div>
+      <div class="process-steps">
+        <div class="step reveal" style="transition-delay:0.05s">
+          <div class="step-num">01</div>
+          <div class="step-title">Primera Consulta</div>
+          <div class="step-desc">Exploració bucal completa, radiografies digitals i avaluació de les vostres necessitats. Sense compromís ni cost addicional.</div>
+        </div>
+        <div class="step reveal" style="transition-delay:0.15s">
+          <div class="step-num">02</div>
+          <div class="step-title">Diagnòstic Personalitzat</div>
+          <div class="step-desc">Presentem un pla de tractament detallat, adaptat al vostre cas, amb informació clara sobre els procediments i els costos.</div>
+        </div>
+        <div class="step reveal" style="transition-delay:0.25s">
+          <div class="step-num">03</div>
+          <div class="step-title">Tractament Expert</div>
+          <div class="step-desc">Executem cada procediment amb la màxima precisió, utilitzant tecnologia avançada i els materials de major qualitat disponibles.</div>
+        </div>
+        <div class="step reveal" style="transition-delay:0.35s">
+          <div class="step-num">04</div>
+          <div class="step-title">Seguiment Continu</div>
+          <div class="step-desc">Revisem els resultats i planifiquem les visites de manteniment per assegurar la durabilitat del vostre tractament a llarg termini.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHY / TECHNOLOGY
+  ============================================================ -->
+  <section id="why">
+    <div class="container">
+      <div class="why-grid">
+        <div class="reveal-left">
+          <span class="section-label">Per Què Nosaltres</span>
+          <span class="gold-bar"></span>
+          <h2 class="section-title">Ciència, tecnologia i experiència</h2>
+          <p class="section-lead">Combinem l'expertise clínic amb eines de diagnòstic i tractament d'última generació per oferir resultats òptims i duradors.</p>
+          <div class="why-features">
+            <div class="why-feature">
+              <div class="why-feature-num">01</div>
+              <div class="why-feature-body">
+                <div class="why-feature-title">Radiologia Digital 3D (CBCT)</div>
+                <div class="why-feature-desc">Escàner de feix cònic per a una visió tridimensional completa de l'anatomia oral, garantint implants i cirurgies amb màxima precisió.</div>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature-num">02</div>
+              <div class="why-feature-body">
+                <div class="why-feature-title">Disseny Digital del Somriure</div>
+                <div class="why-feature-desc">Programari avançat per simular el resultat estètic abans del tractament, permetent-vos visualitzar el vostre nou somriure.</div>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature-num">03</div>
+              <div class="why-feature-body">
+                <div class="why-feature-title">Guia Quirúrgica Digital</div>
+                <div class="why-feature-desc">Planificació virtual i guies impreses en 3D per a la col·locació d'implants amb toleràncies d'error mínimes i màxima seguretat.</div>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature-num">04</div>
+              <div class="why-feature-body">
+                <div class="why-feature-title">Escàner Intraoral</div>
+                <div class="why-feature-desc">Impressions digitals sense materials incòmodes, per a un procés més ràpid, precís i còmode en la fabricació de pròtesis i alineadors.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <div class="why-visual">
+            <div class="why-visual-title">Equipament Avançat</div>
+            <div class="tech-list">
+              <div class="tech-item"><span class="tech-dot"></span>Radiologia digital panoràmica i periapical</div>
+              <div class="tech-item"><span class="tech-dot"></span>TC Cone Beam (CBCT 3D)</div>
+              <div class="tech-item"><span class="tech-dot"></span>Escàner intraoral d'alta resolució</div>
+              <div class="tech-item"><span class="tech-dot"></span>Làser dental d'alta potència</div>
+              <div class="tech-item"><span class="tech-dot"></span>Sistema de blanquejament Zoom!</div>
+              <div class="tech-item"><span class="tech-dot"></span>Implants Nobel Biocare / Straumann</div>
+              <div class="tech-item"><span class="tech-dot"></span>Alineadors Invisalign certificats</div>
+              <div class="tech-item"><span class="tech-dot"></span>Sedació conscient amb òxid nitrós</div>
+              <div class="tech-item"><span class="tech-dot"></span>Esterilització autoclave classe B</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT / LOCATION
+  ============================================================ -->
+  <section id="contact">
+    <div class="container">
+      <div class="reveal" style="max-width:560px; margin-bottom:48px;">
+        <span class="section-label">Contacte i Ubicació</span>
+        <span class="gold-bar"></span>
+        <h2 class="section-title">Estem al cor de l'Eixample</h2>
+        <p class="section-lead">Veniu a visitar-nos o poseu-vos en contacte amb nosaltres. Estarem encantats d'atendre les vostres consultes.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="reveal-left">
+          <div class="contact-details">
+            <div class="contact-row">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="contact-label">Adreça</div>
+                <div class="contact-value">
+                  Carrer València, 247<br/>
+                  08007 Barcelona (Eixample)
+                </div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-label">Telèfon</div>
+                <div class="contact-value"><a href="tel:934880357">934 880 357</a></div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="contact-label">Horari d'Atenció</div>
+                <div class="contact-value">
+                  <div class="hours-table">
+                    <div class="hours-row">
+                      <span class="hours-day">Dilluns – Divendres</span>
+                      <span class="hours-time">9:00 – 20:00</span>
+                    </div>
+                    <div class="hours-row">
+                      <span class="hours-day">Dissabte</span>
+                      <span class="hours-time">9:00 – 14:00</span>
+                    </div>
+                    <div class="hours-row">
+                      <span class="hours-day">Diumenge</span>
+                      <span class="hours-closed">Tancat</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </div>
+              <div>
+                <div class="contact-label">Metro / Accés</div>
+                <div class="contact-value">L3 – Passeig de Gràcia / L5 – Verdaguer<br/><span style="font-size:0.82rem;color:var(--muted);">Aparcament públic proper al carrer</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick contact form -->
+          <div class="contact-form-card">
+            <div class="form-title">Sol·licitar Cita Prèvia</div>
+            <form id="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nom</label>
+                  <input type="text" placeholder="El vostre nom" required />
+                </div>
+                <div class="form-group">
+                  <label>Telèfon</label>
+                  <input type="tel" placeholder="6XX XXX XXX" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Tractament d'Interès</label>
+                <select>
+                  <option value="">Seleccionar tractament...</option>
+                  <option>Implants Dentals</option>
+                  <option>Estètica Dental</option>
+                  <option>Ortodòncia / Invisalign</option>
+                  <option>Pròtesi Dental</option>
+                  <option>Periodoncia (Genives)</option>
+                  <option>Endodòncia</option>
+                  <option>Odontopediatria</option>
+                  <option>Cirurgia Oral</option>
+                  <option>Revisió General</option>
+                  <option>Altra consulta</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Missatge (opcional)</label>
+                <textarea placeholder="Expliqueu-nos breument la vostra situació o dubtes..."></textarea>
+              </div>
+              <button type="submit" class="form-submit">Enviar Sol·licitud</button>
+              <div class="form-note">Us contactarem en menys de 24 hores per confirmar la vostra cita.</div>
+            </form>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <div class="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2993.182!2d2.1601318!3d41.389807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4a292eee8e695%3A0x1f19f0e56d0c7dd9!2sInstitut%20D&#39;Odontologia%20Avan%C3%A7ada!5e0!3m2!1sca!2ses!4v1700000000000!5m2!1sca!2ses"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Institut d'Odontologia Avançada – Carrer València 247, Barcelona"
+            ></iframe>
+          </div>
+          <div style="margin-top:24px; padding:20px 22px; background:var(--white); border:1px solid var(--border); border-radius:var(--radius);">
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Com Arribar-hi</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;font-size:0.84rem;color:var(--muted);">
+                <span style="background:#e74c3c;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0;">M</span>
+                L3 Passeig de Gràcia (5 min a peu)
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:0.84rem;color:var(--muted);">
+                <span style="background:#27ae60;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0;">M</span>
+                L5 Verdaguer (6 min a peu)
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:0.84rem;color:var(--muted);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a6fa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                Aparcament Passeig de Gràcia / Còrsega
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Institut d'Odontologia Avançada</div>
+        <div class="footer-logo-sub">Barcelona · Eixample</div>
+        <p class="footer-brand-desc">Centre especialitzat en odontologia d'alta qualitat situat al cor de Barcelona. La vostra salut bucal, la nostra prioritat.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Tractaments</div>
+        <nav class="footer-links">
+          <a href="#services">Implants Dentals</a>
+          <a href="#services">Estètica Dental</a>
+          <a href="#services">Ortodòncia</a>
+          <a href="#services">Pròtesi Dental</a>
+          <a href="#services">Periodoncia</a>
+          <a href="#services">Endodòncia</a>
+          <a href="#services">Odontopediatria</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Contacte</div>
+        <nav class="footer-links">
+          <a href="tel:934880357">934 880 357</a>
+          <a href="#contact">Carrer València, 247</a>
+          <a href="#contact">08007 Barcelona</a>
+          <a href="#contact">Dill–Div: 9:00–20:00</a>
+          <a href="#contact">Dissabte: 9:00–14:00</a>
+        </nav>
+        <div style="margin-top:20px;">
+          <div class="footer-col-title">L'Institut</div>
+          <nav class="footer-links">
+            <a href="#about">Qui Som</a>
+            <a href="#why">Tecnologia</a>
+            <a href="#process">El Procés</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Institut d'Odontologia Avançada. Tots els drets reservats.</span>
+      <div class="footer-badge">
+        <span class="badge-dot"></span>
+        Obert ara – Dill–Div 9:00–20:00
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button id="scroll-top" aria-label="Pujar amunt">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Toast -->
+  <div id="toast">Sol·licitud enviada correctament!</div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ---- Navbar scroll ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    /* ---- Mobile menu ---- */
+    const hamburger = document.getElementById('hamburger');
+    const navPanel  = document.getElementById('nav-panel');
+    const navOverlay = document.getElementById('nav-overlay');
+    const panelClose = document.getElementById('panel-close');
+
+    function openMenu() {
+      hamburger.classList.add('active');
+      navPanel.classList.add('open');
+      navOverlay.classList.add('visible');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      hamburger.classList.remove('active');
+      navPanel.classList.remove('open');
+      navOverlay.classList.remove('visible');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      navPanel.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    panelClose.addEventListener('click', closeMenu);
+    navOverlay.addEventListener('click', closeMenu);
+
+    // Close on panel link click
+    document.querySelectorAll('#nav-panel a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    /* ---- Scroll animations (IntersectionObserver) ---- */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ---- Scroll to top ---- */
+    const scrollBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    }, { passive: true });
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ---- Contact form ---- */
+    const form = document.getElementById('contact-form');
+    const toast = document.getElementById('toast');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast.classList.add('show');
+      form.reset();
+      setTimeout(() => toast.classList.remove('show'), 3800);
+    });
+
+    /* ---- Smooth scroll for all internal links ---- */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = parseInt(getComputedStyle(document.documentElement)
+            .getPropertyValue('--nav-h')) || 68;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
